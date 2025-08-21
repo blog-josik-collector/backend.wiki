@@ -1,5 +1,8 @@
 # 목차
 
+1. [API 공통사항](#api-공통사항)
+    - [Request header 형식](#request-header-형식)
+
 | 대분류                  | 소분류        | 기능                              | method | URI                                              | API 호출 가능 권한 |
 |-------------------------|---------------|-----------------------------------|--------|--------------------------------------------------|--------------------|
 | 인증                    |               | 로그인                            | POST   | /api/v1/auth/login                               | USER               |
@@ -34,3 +37,14 @@
 |                         |               | 댓글 신고 등록                    | POST   | /api/v1/comments/{commentId}/reports             | USER               |
 |                         |               | 댓글 신고 상태 목록 조회          | GET    | /api/v1/admin/comments/reports                   | ADMIN              |
 |                         |               | 댓글 신고 상태 변경               | PUT    | /api/v1/admin/comments/{commentId}/reports       | ADMIN              |
+
+# API 공통사항
+
+- request 시 application/json 사용 
+- response 시 마찬가지로 content-type 을 application/json 으로 응답함
+
+## Request header 형식
+- 회원 인증이 필요한 API의 경우 추가해야함(비회원 제외)
+    key|type|value
+    ---|---|---
+    api_key|string|Bearer {jwt}
