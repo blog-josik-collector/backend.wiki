@@ -50,4 +50,20 @@
     ---|---|---
     api_key|string|Bearer {jwt}
 
-## 공통 예외 처리## ## 
+## 공통 예외 처리
+
+| Status Code               | 설명                                       | 응답 예시 (JSON) |
+|---------------------------|--------------------------------------------|------------------|
+| 400 Bad Request           | 잘못된 요청, 필수 파라미터 누락, 형식 오류 |                  |
+| 401 Unauthorized          | 인증 실패 (토큰 누락, 만료)                |                  |
+| 403 Forbidden             | 권한 부족 (권한 없는 사용자 접근)          |                  |
+| 404 Not Found             | 존재하지 않는 리소스 요청                  |                  |
+| 500 Internal Server Error | 서버 내부 오류                             |                  |
+
+### 400 Bad Request
+### 400 Bad Request
+### 400 Bad Request
+### 400 Bad Request
+### 400 Bad Request
+### 400 Bad Request
+### 400 Bad Request
