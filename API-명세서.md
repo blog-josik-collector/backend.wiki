@@ -48,7 +48,7 @@
 - 회원 인증이 필요한 API의 경우 추가해야함(비회원 제외)
     key|type|value
     ---|---|---
-    api_key|string|Bearer {jwt}
+    Authorization|string|Bearer {jwt}
 
 ## 공통 예외 처리
 
@@ -61,9 +61,96 @@
 | 500 Internal Server Error | 서버 내부 오류                             |                  |
 
 ### 400 Bad Request
-### 400 Bad Request
-### 400 Bad Request
-### 400 Bad Request
-### 400 Bad Request
-### 400 Bad Request
-### 400 Bad Request
+
+클라이언트 요청이 유효하지 않습니다(필수 필드 누락, 형식 오류 등).
+
+예시 응답
+
+```json
+{
+  "status": 400,
+  "error": "Bad Request",
+  "message": "Invalid request parameter."
+}
+```
+
+대표 원인
+
+- 잘못된 쿼리/바디/헤더 값
+- 허용되지 않은 값 범위
+
+### 401 Unauthorized 
+
+인증이 필요하거나, 제공된 자격 증명이 유효하지 않습니다.
+
+예시 응답
+
+```json
+{
+  "status": 401,
+  "error": "Unauthorized",
+  "message": "Authentication required."
+}
+```
+
+대표 원인
+
+- `Authorization` 헤더 누락
+- 만료/무효 토큰
+
+### 403 Forbidden 
+
+인증은 되었으나 해당 리소스에 대한 권한이 없습니다.
+
+예시 응답
+
+```json
+{
+  "status": 403,
+  "error": "Forbidden",
+  "message": "You do not have permission to access this resource."
+}
+```
+
+대표 원인
+
+- 역할/권한 부족
+- 접근 정책 위반
+
+### 404 Not Found   
+
+요청한 리소스를 찾을 수 없습니다.
+
+예시 응답
+
+```json
+{
+  "status": 404,
+  "error": "Not Found",
+  "message": "Resource not found."
+}
+```
+
+대표 원인
+
+- 존재하지 않는 리소스 ID
+- 삭제된 리소스
+
+### 500 Internal Server Error
+
+서버 내부 오류가 발생했습니다.
+
+예시 응답
+
+```json
+{
+  "status": 500,
+  "error": "Internal Server Error",
+  "message": "An unexpected error occurred. Please try again later."
+}
+```
+
+권장 조치
+
+- 동일 요청을 일정 시간 후 재시도
+- 지속 발생 시 지원 채널로 문의
